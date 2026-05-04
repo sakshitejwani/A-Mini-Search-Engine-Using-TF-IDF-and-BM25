@@ -1,25 +1,3 @@
-"""
-Main Evaluation Script
-=====================
-
-This is the main script to run the complete evaluation pipeline.
-
-It:
-1. Loads the 20 Newsgroups dataset
-2. Preprocesses documents
-3. Builds TF-IDF and BM25 search engines
-4. Evaluates both on sample queries
-5. Generates evaluation report
-6. Saves results to CSV
-
-Usage:
-    python main.py
-
-Expected output:
-- Console: Detailed evaluation report with metrics
-- File: results/evaluation_results.csv (evaluation metrics)
-"""
-
 import sys
 import os
 
@@ -46,18 +24,14 @@ def main():
     print("\n" + "=" * 70)
     print("MINI SEARCH ENGINE - COMPLETE EVALUATION")
     print("=" * 70 + "\n")
-    
-    # ========================================================================
+
     # STEP 1: Load Dataset
-    # ========================================================================
     print("STEP 1: Loading Dataset")
     print("-" * 70)
     df = load_newsgroups_data()
     get_sample_statistics(df)
     
-    # ========================================================================
     # STEP 2: Preprocessing
-    # ========================================================================
     print("\nSTEP 2: Text Preprocessing")
     print("-" * 70)
     get_preprocessing_example()
@@ -70,9 +44,7 @@ def main():
     print(f"✓ Sample preprocessed document (first 20 tokens):")
     print(f"  {preprocessed_docs[0][:20]}\n")
     
-    # ========================================================================
     # STEP 3: Build Search Engines
-    # ========================================================================
     print("\nSTEP 3: Building Search Engines")
     print("-" * 70)
     
@@ -82,9 +54,8 @@ def main():
     bm25_search = BM25Search(preprocessed_docs)
     bm25_search.get_corpus_stats()
     
-    # ========================================================================
     # STEP 4: Demonstrate Search
-    # ========================================================================
+
     print("\nSTEP 4: Demo Search")
     print("-" * 70)
     
@@ -110,9 +81,9 @@ def main():
         print(f"  {i}. Score: {result['score']:.4f} | Category: {category}")
         print(f"     Text: {text_snippet}...\n")
     
-    # ========================================================================
+
     # STEP 5: Setup Evaluation with Relevance Judgments
-    # ========================================================================
+
     print("\nSTEP 5: Setting Up Evaluation")
     print("-" * 70)
     
@@ -143,9 +114,8 @@ def main():
     print(f"✓ Created relevance judgments for {len(judgments)} queries")
     print(f"✓ Average relevant documents per query: {sum(len(v) for v in judgments.values()) / len(judgments):.1f}")
     
-    # ========================================================================
     # STEP 6: Run Evaluation
-    # ========================================================================
+
     print("\nSTEP 6: Running Evaluation")
     print("-" * 70)
     
@@ -161,15 +131,11 @@ def main():
     print(f"Evaluating {len(queries_to_evaluate)} queries...")
     
     results_df = evaluator.evaluate_all_queries(queries_to_evaluate, judgments, k=5)
-    
-    # ========================================================================
+
     # STEP 7: Print Report
-    # ========================================================================
     print_evaluation_report(results_df, k=5)
-    
-    # ========================================================================
+
     # STEP 8: Save Results
-    # ========================================================================
     print("\nSTEP 8: Saving Results")
     print("-" * 70)
     
@@ -183,10 +149,8 @@ def main():
     # Print detailed results
     print("\nDetailed Results Table:")
     print(results_df.to_string(index=False))
-    
-    # ========================================================================
+
     # SUMMARY
-    # ========================================================================
     print("\n" + "=" * 70)
     print("EVALUATION COMPLETE")
     print("=" * 70)

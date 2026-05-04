@@ -1,17 +1,3 @@
-"""
-Preprocessing Module
-====================
-
-This module handles text preprocessing to clean and normalize documents.
-Preprocessing is crucial for improving search quality by:
-1. Removing noise (punctuation, extra spaces)
-2. Normalizing text (lowercase)
-3. Removing common stop words (the, a, is, etc.)
-4. Tokenizing into words
-
-Each step is explained below with examples.
-"""
-
 import re
 import nltk
 from nltk.corpus import stopwords
@@ -31,63 +17,15 @@ except LookupError:
 
 
 class TextPreprocessor:
-    """
-    A class to handle text preprocessing with configurable options.
-    
-    This preprocessor applies transformations in this order:
-    1. Lowercase: Convert "Hello WORLD" -> "hello world"
-    2. Remove punctuation: "hello!" -> "hello"
-    3. Tokenize: "hello world" -> ["hello", "world"]
-    4. Remove stopwords: ["the", "hello"] -> ["hello"]
-    5. Stemming (optional): ["running", "runs"] -> ["run", "run"]
-    
-    Attributes:
-    -----------
-    use_stemming : bool
-        If True, applies stemming (optional but improves matching)
-    stop_words : set
-        Set of English stop words to remove
-    stemmer : PorterStemmer
-        Stemmer for reducing words to root form
-    """
     
     def __init__(self, use_stemming=False):
-        """
-        Initialize the preprocessor.
-        
-        Parameters:
-        -----------
-        use_stemming : bool, default=False
-            If True, apply stemming to words
-            Stemming: "running", "runs", "run" all become "run"
-            Makes matching more flexible but slightly less precise
-        """
+
         self.use_stemming = use_stemming
         self.stop_words = set(stopwords.words('english'))
         self.stemmer = PorterStemmer() if use_stemming else None
     
     def preprocess(self, text):
-        """
-        Preprocess a single text string.
-        
-        Example:
-        --------
-        >>> preprocessor = TextPreprocessor(use_stemming=False)
-        >>> text = "Hello! I'm running fast."
-        >>> result = preprocessor.preprocess(text)
-        >>> print(result)  # ["hello", "running", "fast"]
-        
-        Parameters:
-        -----------
-        text : str
-            Raw text to preprocess
-        
-        Returns:
-        --------
-        list
-            List of preprocessed tokens (words)
-        """
-        
+
         # Step 1: Lowercase
         # "Hello WORLD" -> "hello world"
         text = text.lower()
@@ -121,29 +59,12 @@ class TextPreprocessor:
         return tokens
     
     def preprocess_batch(self, texts):
-        """
-        Preprocess multiple texts at once.
-        
-        Parameters:
-        -----------
-        texts : list of str
-            List of raw texts to preprocess
-        
-        Returns:
-        --------
-        list of list
-            List of token lists
-        """
+ 
         return [self.preprocess(text) for text in texts]
 
 
 def get_preprocessing_example():
-    """
-    Print an example of preprocessing to help understand each step.
-    
-    This function shows how raw text gets transformed through
-    each preprocessing step.
-    """
+
     print("=" * 70)
     print("TEXT PREPROCESSING EXAMPLE")
     print("=" * 70)

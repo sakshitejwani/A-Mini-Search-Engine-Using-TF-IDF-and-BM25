@@ -1,45 +1,9 @@
-"""
-Data Loader Module
-==================
-
-This module loads the 20 Newsgroups dataset from scikit-learn.
-It extracts specific categories and prepares the data for further processing.
-
-Key functions:
-- load_newsgroups_data(): Downloads and loads the dataset
-"""
-
 from sklearn.datasets import fetch_20newsgroups
 import pandas as pd
 
 
 def load_newsgroups_data():
-    """
-    Load the 20 Newsgroups dataset with specific categories.
-    
-    This function:
-    1. Fetches the dataset from scikit-learn
-    2. Uses training subset only
-    3. Removes headers, footers, and quotes to get clean text
-    4. Selects 4 specific categories for manageable scope
-    
-    Returns:
-    --------
-    pd.DataFrame
-        A DataFrame with columns:
-        - 'document_id': Unique document identifier (integer)
-        - 'text': Full document text (string)
-        - 'category': Newsgroup category name (string)
-    
-    Example:
-    --------
-    >>> df = load_newsgroups_data()
-    >>> print(df.head())
-    >>> print(f"Loaded {len(df)} documents")
-    """
-    
-    # Define which categories to load
-    # These are beginner-friendly topics with clear language
+
     categories = [
         'sci.space',           # Space and astronomy discussions
         'comp.graphics',       # Computer graphics
@@ -50,9 +14,7 @@ def load_newsgroups_data():
     print("Downloading 20 Newsgroups dataset...")
     print("(This may take a minute on first run)\n")
     
-    # Fetch the dataset
-    # subset='train' uses only training data (not test)
-    # remove removes headers/footers/quotes to get cleaner text
+
     newsgroups = fetch_20newsgroups(
         subset='train',
         categories=categories,
@@ -62,8 +24,7 @@ def load_newsgroups_data():
     
     print(f"Successfully loaded {len(newsgroups.data)} documents\n")
     
-    # Create a DataFrame for easier handling
-    # Convert scikit-learn data structure to pandas DataFrame
+
     df = pd.DataFrame({
         'document_id': range(len(newsgroups.data)),
         'text': newsgroups.data,
@@ -82,18 +43,7 @@ def load_newsgroups_data():
 
 
 def get_sample_statistics(df):
-    """
-    Print basic statistics about the loaded dataset.
-    
-    Parameters:
-    -----------
-    df : pd.DataFrame
-        DataFrame with 'text' and 'category' columns
-    
-    Returns:
-    --------
-    None (prints to console)
-    """
+
     print("=" * 60)
     print("DATASET STATISTICS")
     print("=" * 60)

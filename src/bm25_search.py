@@ -1,82 +1,11 @@
-"""
-BM25 Search Module
-==================
-
-This module implements search using BM25 (Best Matching 25).
-
-What is BM25?
--------------
-BM25 is a probabilistic relevance framework used for ranking documents.
-It's one of the most popular retrieval models in industry (used by major search engines).
-
-BM25 vs TF-IDF:
-- TF-IDF: Simpler, based on vector cosine similarity
-- BM25: More sophisticated, includes document length normalization and parameter tuning
-
-Key Features of BM25:
-1. **Document Length Normalization**
-   - Long documents naturally have higher TF values
-   - BM25 normalizes for document length so that length doesn't bias results
-   - A 1000-word document matching your query shouldn't rank higher than a 100-word
-     document with the same term frequency, just because it's longer
-
-2. **Parameter Tuning**
-   - k1: Controls how much term frequency affects the score (usually 1.5)
-     Higher k1 = more weight to term frequency
-   - b: Controls document length normalization (usually 0.75)
-     Higher b = more normalization for length
-   
-3. **Saturation Effect**
-   - TF increases linearly with term frequency
-   - BM25 has a "saturation" effect - after a certain point, more frequency
-     doesn't help much
-   - Example: A word appearing 10 vs 11 times matters less than 1 vs 2 times
-
-BM25 Formula (simplified):
-Score = IDF(term) * (TF * (k1 + 1)) / (TF + k1 * (1 - b + b * (doc_len / avg_doc_len)))
-
-Where:
-- IDF = log((N - n + 0.5) / (n + 0.5))
-  N = total documents, n = documents containing the term
-- TF = term frequency in document
-- doc_len = length of this document
-- avg_doc_len = average document length in corpus
-
-When to use:
-- BM25 generally performs better than TF-IDF, especially on:
-  - Long documents
-  - Mixed document lengths
-  - Real-world search scenarios
-"""
-
 from rank_bm25 import BM25Okapi
 import numpy as np
 
 
 class BM25Search:
-    """
-    BM25 based search engine.
-    
-    Uses the rank_bm25 library which implements BM25Okapi algorithm.
-    
-    Attributes:
-    -----------
-    bm25_model : BM25Okapi
-        The BM25 model fitted on the corpus
-    documents : list of list
-        List of preprocessed documents (token lists)
-    """
-    
+
     def __init__(self, preprocessed_docs):
-        """
-        Initialize BM25 search engine.
-        
-        Parameters:
-        -----------
-        preprocessed_docs : list of list
-            List of preprocessed documents (token lists)
-            Example: [['machine', 'learning'], ['deep', 'learning']]
-        """
+
         self.documents = preprocessed_docs
         
         print("Fitting BM25 model...")
@@ -89,34 +18,6 @@ class BM25Search:
         print(f"Average document length: {np.mean([len(doc) for doc in preprocessed_docs]):.1f} tokens\n")
     
     def search(self, query_tokens, top_k=5):
-        """
-        Search for documents similar to the query using BM25.
-        
-        How it works:
-        1. Calculate BM25 score for the query against each document
-        2. BM25 scores account for:
-           - How important each query term is (IDF)
-           - How often terms appear in documents (TF)
-           - Document length normalization
-        3. Sort by score and return top-k
-        
-        Parameters:
-        -----------
-        query_tokens : list
-            Preprocessed query tokens
-            Example: ['machine', 'learning']
-        top_k : int, default=5
-            Number of top results to return
-        
-        Returns:
-        --------
-        list of dict
-            Each dict contains:
-            - 'rank': Position in results (1, 2, 3, ...)
-            - 'score': BM25 score (higher is better, usually 0-50)
-            - 'doc_tokens': Original preprocessed document tokens
-            - 'doc_index': Index of document in corpus
-        """
         
         # Get BM25 scores for the query
         # Returns an array of scores, one per document
@@ -138,14 +39,7 @@ class BM25Search:
         return results
     
     def get_corpus_stats(self):
-        """
-        Print statistics about the corpus for BM25.
-        
-        Shows:
-        - Number of documents
-        - Document length statistics
-        - Vocabulary size
-        """
+
         doc_lengths = [len(doc) for doc in self.documents]
         vocab_size = len(set(token for doc in self.documents for token in doc))
         
@@ -162,25 +56,7 @@ class BM25Search:
 
 
 def format_bm25_results(results, original_texts, original_categories, num_chars=200):
-    """
-    Format BM25 search results for display.
-    
-    Parameters:
-    -----------
-    results : list of dict
-        Results from BM25Search.search()
-    original_texts : list
-        Original full document texts (before preprocessing)
-    original_categories : list
-        Document categories
-    num_chars : int
-        Number of characters to show in text snippet
-    
-    Returns:
-    --------
-    list of dict
-        Formatted results with text snippets and categories
-    """
+
     formatted = []
     for result in results:
         doc_idx = result['doc_index']

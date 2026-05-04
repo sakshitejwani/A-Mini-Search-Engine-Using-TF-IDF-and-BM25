@@ -1,20 +1,3 @@
-"""
-Streamlit Web App for Mini Search Engine
-=========================================
-
-This module provides a web-based interface for the search engine.
-
-To run:
-    streamlit run app.py
-
-Features:
-- Load dataset automatically
-- Choose between TF-IDF and BM25 search
-- Enter custom queries
-- Display results with scores and text snippets
-- Compare both methods side-by-side
-"""
-
 import streamlit as st
 import pandas as pd
 import sys

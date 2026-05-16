@@ -79,7 +79,7 @@ This project is open source and available under the MIT License.
 
 Average F1@5:
   TF-IDF: 0.5033
-  BM25:   0.5333
+  BM25:   0.5580
   Winner: BM25
 
 ✓ Results saved to results/evaluation_results.csv
